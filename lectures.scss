@@ -1,0 +1,43 @@
+/**
+ * Comments
+ * More comments
+ */
+
+/*-- scss:defaults --*/
+$body-color: #000 !default;
+$presentation-font-size-root: 28px;
+$link-color: #689f38;
+
+.highlight {
+  background-color: purple;
+  color: white; /* Optional: to make the text readable */
+}
+
+/* Title text */
+.reveal .title {
+  color: white;
+}
+
+/* Subtitle */
+.reveal .subtitle {
+  color: white;
+}
+
+/* Author / date */
+.reveal .author {
+  color: white;
+}
+.reveal .date {
+  color: white;
+}
+
+/* Make all title-slide text white */
+.reveal .slides section.title-slide,
+.reveal .slides section.title-slide h1,
+.reveal .slides section.title-slide h2,
+.reveal .slides section.title-slide h3,
+.reveal .slides section.title-slide p,
+.reveal .slides section.title-slide .author,
+.reveal .slides section.title-slide .date {
+  color: white !important;
+}

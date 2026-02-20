@@ -1,0 +1,281 @@
+---
+title: "KIP2: Tabeller"
+date: 2025-02-25
+author: Håvard R. Karlsen
+title-slide-attributes:
+  data-background-image: img/bg.png
+execute: 
+  echo: true
+  eval: true
+  include: true
+format: 
+  revealjs:
+    theme: lectures.scss
+    preview-links: false
+    slide-number: c
+    show-slide-number: all
+    scrollable: true
+    height: 682.26
+    slide-level: 2
+params:
+  hide_answers: true
+revealjs-plugins:
+  - revealjs-text-resizer
+csl: apa7.csl
+# bibliography: references.bib
+---
+
+
+## Tabeller
+
+```{r}
+#| echo: false
+#| include: false
+
+library(tidyverse)
+library(gt)
+```
+
+
+<!-- 
+To do 
+Endre scrollable
+Export slides
+-->
+
+![APA-style tabell](img/boring_table.png)
+
+---
+
+![Finere tabeller](img/gt_tables_footer.png)
+
+## Tekst og tabell: komplementær
+
+:::: {.columns}
+
+::: {.column width="65%"}
+
+![Hva er poenget med denne tabellen?](img/boring_table.png)
+
+:::
+
+::: {.column width="35%"}
+
+"Det var 115 gutter og 126 jenter i fjerde klasse, 130 gutter og 119 jenter i femte klasse, og 117 gutter og 124 jenter i sjette klasse. Totalt var det `r 362 + 369` elever, hvorav 362 var gutter og 369 jenter."
+
+:::
+
+::::
+
+---
+
+:::: {.columns}
+
+::: {.column width="70%"}
+
+![](img/languages.png){width="70%"}
+
+:::
+
+::: {.column width="30%" .smaller}
+
+
+"Diversity in Data are an initiative centered around diversity, equity & awareness. In December 2021, they released a dataset obtained from www.ethnologue.com detailing the 100 most spoken languages in the world. This table shows the ten most spoken languages in the world. Although English is the most spoken in terms of total speaks, Mandarin Chinese has the highest number of native speakers." (Rennie, 2022).
+
+
+:::
+
+::::
+
+
+
+
+
+
+<!-- APA-stilens tabeller 
+Boring.
+Eksempler på bedre tabeller.
+Poenget er å kommunisere med tabellene.
+
+Forholdet mellom tabell og tekst: symbiose. 
+Ikke: Tabell, og her er tekst som forklarer alt i tabellen. *Eks på det*.
+-->
+
+## Tabeller i R
+
+Dataframes kan i teorien printes direkte, men er stygge og ikke så menneskeleselige. 
+
+Eks: kolonnenavn kan ikke ha mellomrom, desimaltall printes med for mange desimaltall, osv.
+
+```{r}
+#| tbl-cap: "Eksempel"
+
+data.frame(person = letters[1:5],
+       vekt_paa_person = rnorm(5, 75, 10))
+```
+
+Det finnes flust av pakker som lager fine tabeller. De har alle visse antakelser, og begrensninger når man bryter med antakelsene.
+
+- `stargazer`: bra for å vise resultater fra statistiske analyser
+- `gt`: flere funksjoner
+
+## gt 
+
+*grammar of tables* - Inspirert av ggplot
+
+![](img/gt_table.png)
+
+gt lar oss formatere utseende og visninga av elementene i tabellen. 
+
+gt har utvidelser som gir flere muligheter: 
+
+- `gtsummary()`: fokus på deskriptiv statistikk
+- `gtExtra()`: håndtering av bilder og farger mm.
+
+## Eksempel på noen enkle formateringer
+
+sp500: "This dataset provides daily price indicators for the S&P 500 index from the beginning of 1950 to the end of 2015. The index includes 500 leading companies and captures about 80 percent coverage of available market capitalization."
+
+::: {.notes}
+S&P 500 (Standard and Poor's 500) is a stock market index tracking the stock performance of 500 leading companies listed on stock exchanges in the United States. 
+https://en.wikipedia.org/wiki/S%26P_500
+:::
+
+
+
+```{r}
+library(tidyverse)
+library(gt)
+
+# Define the start and end dates for the data range
+start_date <- "2010-06-07"
+end_date <- "2010-06-14"
+
+# Create a gt table based on preprocessed
+# `sp500` table data
+sp500
+```
+
+---
+
+```{r}
+#| code-line-numbers: "2"
+
+sp500 |>
+  filter(date >= start_date & date <= end_date) 
+```
+
+---
+
+```{r}
+#| code-line-numbers: "3"
+
+sp500 |>
+  filter(date >= start_date & date <= end_date) |>
+  select(-adj_close) 
+```
+
+---
+
+```{r}
+#| code-line-numbers: "4"
+
+sp500 |>
+  filter(date >= start_date & date <= end_date) |>
+  select(-adj_close) |>
+  gt()
+```
+
+---
+
+```{r}
+#| code-line-numbers: "5-8"
+
+sp500 |>
+  filter(date >= start_date & date <= end_date) |>
+  select(-adj_close) |>
+  gt() |>
+  tab_header(
+    title = "S&P 500",
+    subtitle = glue::glue("{start_date} to {end_date}")
+  )
+```
+
+---
+
+```{r}
+#| code-line-numbers: "9"
+
+sp500 |>
+  filter(date >= start_date & date <= end_date) |>
+  select(-adj_close) |>
+  gt() |>
+  tab_header(
+    title = "S&P 500",
+    subtitle = glue::glue("{start_date} to {end_date}")
+  ) |>
+  fmt_currency() 
+```
+
+---
+
+```{r}
+#| code-line-numbers: "10"
+
+sp500 |>
+  filter(date >= start_date & date <= end_date) |>
+  select(-adj_close) |>
+  gt() |>
+  tab_header(
+    title = "S&P 500",
+    subtitle = glue::glue("{start_date} to {end_date}")
+  ) |>
+  fmt_currency() |>
+  fmt_date(columns = date, date_style = "wd_m_day_year")
+```
+
+---
+
+```{r}
+#| code-line-numbers: "11"
+
+sp500 |>
+  filter(date >= start_date & date <= end_date) |>
+  select(-adj_close) |>
+  gt() |>
+  tab_header(
+    title = "S&P 500",
+    subtitle = glue::glue("{start_date} to {end_date}")
+  ) |>
+  fmt_currency() |>
+  fmt_date(columns = date, date_style = "wd_m_day_year") |>
+  fmt_number(columns = volume, suffixing = TRUE)
+```
+
+
+## Temperatur
+
+Se *temperatur.R*. Data fra [Met Office](https://www.metoffice.gov.uk/hadobs/hadcet/data/download.html) i England.
+
+![](img/climate_stripes.png)
+
+[Climate stripes](https://en.wikipedia.org/wiki/Warming_stripes).
+
+::: {.notes}
+Vis skriptet og forklar linje for linje hva som skjer.
+:::
+
+--- 
+
+::: {.r-fit-text}
+Øving:
+
+Se *oppg_tabl.pdf*.
+:::
+
+## Ressurser
+
+- [{gt} documentation](https://gt.rstudio.com/articles/gt.html)
+- [Getting Started with {Gt} Tables](https://nrennie.rbind.io/blog/getting-started-with-gt-tables/)
+- [Creating beautiful tables in R with {gt}](https://gt.albert-rapp.de/getting_started.html)
+- [GT Cookbook](https://themockup.blog/static/resources/gt-cookbook.html)

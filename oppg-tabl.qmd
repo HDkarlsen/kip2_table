@@ -1,0 +1,99 @@
+---
+title: "Oppgaver: Tabeller"
+format: pdf
+params:
+  hide_answers: true
+---
+
+`r if (params$hide_answers) "::: {.content-hidden}"`
+
+## Fasit 
+
+`r if (params$hide_answers) ":::"`
+
+## Oppgave 1
+
+Åpne R-skriptet *voll.R*. Dette skriptet laster inn et datasett og gjør diverse datahåndteringer i påvente av å gjenskape temperaturskala-tabellen vi så tidligere på dette datasettet. **Gå gjennom skriptet og skriv kommentarer for hver linje hvor du forklarer hva hver linje med kode gjør.**
+
+Kodene som brukes er koder vi har vært gjennom i de første forelesningene. Bruk slidene, Posits cheat sheets og `?navn_på_funksjonen()` for hjelp. 
+
+Datasettet er henta fra [https://seklima.met.no/](https://seklima.met.no/) og viser alle temperaturmålinger gjort ved Voll i Trondheim gjennom mange år. Datasettet gir middeltemperaturen i Celsius for hvert kvartal. 
+
+```{r}
+#| echo: false
+#| eval: true
+#| include: false
+
+library(tidyverse)
+```
+
+
+### Tips
+
+Du kan markere kode og kjøre bare den. Da får du se hva akkurat den delen av koden gjør. 
+
+Eks: Hvis du i koden under ...
+
+```{r}
+#| eval: false
+#| echo: true
+
+library(tidyverse)
+
+peng_small <- penguins |> 
+  select(1:3) |> 
+  filter(island == "Torgersen") |> 
+  mutate(bill_len_cm = bill_len * 0.1)
+```
+
+... markerer kun ...
+
+```{r}
+#| eval: false
+#| echo: true
+
+
+              penguins |> 
+  select(1:3) |> 
+  filter(island == "Torgersen")
+```
+
+Får du se at ...
+
+```{r}
+#| echo: false
+#| eval: true
+
+penguins |> 
+  select(1:3) |> 
+  filter(island == "Torgersen")
+```
+
+... denne kodebiten tar datasettet *penguins*, henter ut de tre første radene, og filterer slik at vi bare ser de 52 radene hvor øya er Torgersen.
+
+
+### Tips
+
+Du skriver kommentarer med `#`. Det er smart å dokumentere hva koder gjør, siden du kommer til å glemme det neste gang du åpner skriptet ditt. Alle som kommer etter `#` blir ignorert til slutten av linja, så du kan skrive kommentarer *inline* slik som dette: 
+
+```{r}
+#| eval: false
+#| echo: true
+
+# Laster inn tidyverse for tilgang til select, filter og mutate
+library(tidyverse)
+
+# Lager nytt datasett av penguins.
+peng_small <- penguins |> 
+  # Velger de første kolonnene
+  select(1:3) |> 
+  # Filterer vekk øyer som ikke er Torgersen
+  filter(island == "Torgersen") |> 
+  # Lager ny variabel som er lengden på nebbet i cm
+  mutate(bill_len_cm = bill_len * 0.1)
+```
+
+## Oppgave 2
+
+Fortsett i skriptet *voll.R*. Datasettet er nå klart for å lage samme type temperaturfarget tabell som vi gjorde for temperatur i England. Tilpass koden som vi brukte på England for dataene fra Voll. Målet er altså å ende opp med samme tabelle, men at dataene og temperaturskalaen er for Voll heller enn England. 
+
